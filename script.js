@@ -66,3 +66,25 @@ document.querySelectorAll('.section').forEach(el => observer.observe(el));
         });
     })();
 })();
+
+/* Top bar: the name fades in in step with scrolling, as the big hero name slides under the bar.
+   Progress is tied directly to scroll position (no timed transition), so slow scrolls stay smooth. */
+(function () {
+    const bar = document.querySelector('.topbar');
+    const name = document.querySelector('.hero-name');
+    if (!bar) return;
+    if (!name) { bar.style.setProperty('--p', '1'); bar.classList.add('show-brand'); return; }   // pages without the big hero name
+    const barH = bar.offsetHeight;
+    let ticking = false;
+    function update() {
+        ticking = false;
+        const r = name.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (barH - r.top) / r.height));
+        bar.style.setProperty('--p', p.toFixed(3));
+        bar.classList.toggle('show-brand', p > 0.5);
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+})();

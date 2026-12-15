@@ -45,229 +45,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --accent:       #2563eb;
-            --accent-dark:  #1d4ed8;
-            --text:         #0f172a;
-            --text-muted:   #64748b;
-            --border:       #e2e8f0;
-            --bg:           #f1f5f9;
-            --card:         #ffffff;
-            --award:        #b91c1c;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-            font-weight: 300;
-            background-color: var(--bg);
-            background-image: radial-gradient(var(--border) 1px, transparent 1px);
-            background-size: 24px 24px;
-            color: var(--text);
-            line-height: 1.65;
-            font-size: 15.5px;
-        }
-
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
-        .container {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 48px 24px 80px;
-        }
-
-        /* ── CARDS (template) ─────────────────── */
-        .hero, .section {
-            background: var(--card);
-            border-radius: 20px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.06);
-            margin-bottom: 20px;
-        }
-
-        /* ── HEADER CARD ──────────────────────── */
-        .hero {
-            padding: 48px 52px 44px;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #2563eb, #7c3aed);
-        }
-
-        .hero-top {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .hero-info { flex: 1; min-width: 0; }
-
-        .hero-name {
-            font-weight: 400;
-            font-size: 2.6rem;
-            line-height: 1.12;
-            letter-spacing: -0.02em;
-            color: var(--text);
-            margin-bottom: 8px;
-        }
-
-        .hero-name b { font-weight: 700; }
-
-        .hero-affiliation {
-            color: var(--text-muted);
-            font-weight: 300;
-            font-size: 1.05rem;
-            margin-bottom: 16px;
-        }
-
-        .hero-links { font-size: 1rem; font-weight: 400; }
-        .hero-links a + a::before {
-            content: '/';
-            color: #94a3b8;
-            margin: 0 10px;
-            display: inline-block;
-        }
-        .hero-links a:hover { text-decoration: none; color: var(--accent-dark); }
-
-        .hero-bio { margin-top: 28px; color: #334155; }
-
-        /* portrait: soft rounded rectangle, light frame */
-        .profile-image { width: 176px; flex-shrink: 0; }
-
-        .profile-photo {
-            width: 176px;
-            height: 220px;
-            border-radius: 16px;
-            position: relative;
-            overflow: hidden;
-            background: #e2e8f0;
-            box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08), 0 8px 24px -8px rgba(15, 23, 42, 0.25);
-        }
-
-        .profile-photo img {
-            position: absolute; inset: 0;
-            width: 100%; height: 100%;
-            object-fit: cover; object-position: center 30%;
-            opacity: 0; transition: opacity .6s ease;
-        }
-        .profile-photo img.active { opacity: 1; }
-        .profile-photo.multi { cursor: pointer; }
-
-        /* ── SECTION CARDS ────────────────────── */
-        .section { padding: 36px 52px 40px; }
-
-        .section-title {
-            font-weight: 300;
-            font-size: 1.7rem;
-            line-height: 1.3;
-            color: var(--text);
-            margin-bottom: 18px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--border);
-        }
-
-        /* ── PUBLICATIONS ─────────────────────── */
-        .year-group {
-            display: grid;
-            grid-template-columns: 60px 1fr;
-            margin-bottom: 4px;
-        }
-
-        .year-label {
-            color: var(--accent);
-            font-weight: 400;
-            font-size: 0.95rem;
-            padding-top: 15px;
-        }
-
-        .year-items { min-width: 0; }
-
-        .pub-card { padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
-        .year-items .pub-card:last-child { border-bottom: none; }
-
-        .pub-title { font-weight: 700; line-height: 1.45; margin-bottom: 2px; }
-
-        .pub-authors { font-size: 0.93rem; color: #475569; font-weight: 300; line-height: 1.6; }
-        .pub-authors ins { text-decoration: none; font-weight: 700; color: var(--text); }
-
-        .pub-venue { font-size: 0.92rem; color: #475569; margin-top: 2px; }
-        .pub-venue-name { font-style: italic; }
-
-        .badge { font-style: normal; font-weight: 700; color: var(--award); }
-        .badge-spotlight::before { content: '('; }
-        .badge-spotlight::after  { content: ')'; }
-
-        .pub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-
-        .pub-link {
-            display: inline-block;
-            padding: 3px 14px;
-            border: 1px solid #bfdbfe;
-            border-radius: 8px;
-            background: #eff6ff;
-            color: var(--accent);
-            font-size: 0.82rem;
-            font-weight: 500;
-            line-height: 1.5;
-            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-        }
-
-        .pub-link:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-            text-decoration: none;
-            transform: translateY(-1px);
-        }
-
-        /* ── EDUCATION / EXPERIENCE ───────────── */
-        .timeline-item {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 12px;
-            padding: 12px 0;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        .timeline-item:last-child { border-bottom: none; }
-
-        .timeline-date { color: var(--accent); font-size: 0.93rem; font-weight: 400; }
-        .timeline-date b { font-weight: 700; }
-
-        .timeline-org { font-weight: 700; }
-        .timeline-detail { color: #475569; font-size: 0.93rem; line-height: 1.65; }
-        .timeline-detail a { color: var(--accent); }
-
-        /* ── RESPONSIVE ───────────────────────── */
-        @media (max-width: 640px) {
-            .container { padding: 28px 14px 56px; }
-            .hero { padding: 32px 26px; }
-            .section { padding: 28px 26px 30px; }
-            .hero-top { flex-direction: column-reverse; align-items: flex-start; gap: 22px; }
-            .hero-name { font-size: 2rem; }
-            .year-group { grid-template-columns: 1fr; }
-            .year-label { padding-top: 10px; }
-            .timeline-item { grid-template-columns: 1fr; gap: 0; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+<nav class="topbar" aria-label="Main navigation">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="./"><b>Trong-Bao</b> Ho</a>
+    <div class="topbar-nav">
+      <a class="active" href="./">About</a>
+      <a href="publications/">Publications</a>
+      <a href="honors/">Honors &amp; Service</a>
+      <a class="topbar-cta" href="resume/resume.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</nav>
+
 <div class="container">
 
   <!-- ── HERO ── -->
-  <div class="hero">
+  <div class="hero" id="about">
    <div class="hero-top">
     <div class="hero-info">
       <h1 class="hero-name"><b>Trong-Bao</b> Ho</h1>
@@ -289,19 +86,25 @@
    </div>
 
     <p class="hero-bio">
-        I am a Foundation AI Engineer at VinRobotics, working on Vision-Language-Action models and Imitation Learning,
-        advised by <a href="https://anindex.github.io">Dr. An Thai Le</a> and
-        <a href="https://vienngo.github.io">Dr. Ngo Anh Vien</a>.
-        Previously, I was an AI Engineer at VNG ZingPlay Game Studios, focusing on reinforcement learning in games.
-        I obtained my B.Sc. degree in Computer Science (Advanced Program in Computer Science) from
-        the University of Science, Viet Nam National University Ho Chi Minh City (HCMUS) in 2024,
-        advised by <a href="https://www.clc.hcmus.edu.vn/ddien/">Prof. Dien Dinh</a> and
+        I am a Foundation AI Engineer at VinRobotics, working on robot learning for manipulation. My research focuses on
+        post-training and efficient adaptation of Vision-Language-Action models (imitation learning, reinforcement learning,
+        and diffusion policies) as well as real-time inference for deploying them on real robots. I work under the guidance of
+        <a href="https://anindex.github.io">Asst. Prof. An Thai Le</a> and
+        <a href="https://vienngo.github.io">Asst. Prof. Vien Anh Ngo</a>.
+    </p>
+    <p class="hero-bio">
+        Previously, I was an AI Engineer at VNG Zingplay, applying reinforcement learning to game playtesting.
+        I hold a B.Sc. in Computer Science from HCMUS (2024), where I worked on prompt optimization and Vietnamese NLP with
+        <a href="https://www.clc.hcmus.edu.vn/ddien/">Assoc. Prof. Dien Dinh</a> and
         <a href="https://scholar.google.com/citations?hl=en&user=jECXavQAAAAJ&view_op=list_works&sortby=pubdate">Dr. Long Nguyen</a>.
-      </p>
+    </p>
+    <p class="hero-bio">
+        <b>I am actively seeking Master's or Ph.D. scholarship opportunities to dive deeper into this space. Feel free to reach out!</b>
+    </p>
   </div>
 
   <!-- ── PUBLICATIONS ── -->
-  <div class="section">
+  <div class="section" id="publications">
     <h2 class="section-title">Publications</h2>
 
     <!-- 2026 -->
@@ -309,7 +112,8 @@
       <div class="year-label">2026</div>
       <div class="year-items">
 
-      <div class="pub-card">
+      <div class="pub-card has-thumb">
+        <a class="pub-thumb" href="https://paint-action-chunking.github.io"><img src="imgs/papers/paint.webp" alt="PAINT overview: standard diffusion policy, RTC, and PAINT with initial noise selection" loading="lazy" decoding="async"></a>
         <div class="pub-title">Start Right, Arrive Right: Asynchronous Execution via Initial Noise Selection</div>
         <div class="pub-authors">
           <ins>Trong-Bao Ho*</ins>, Quang-Tan Nguyen*, Thien-Loc Ha*, Gia-Binh Nguyen, Viet-Thanh Nguyen, Long Dinh, Minh N Vu, Duy MH Nguyen, An Thai Le, Ngo Anh Vien
@@ -322,30 +126,38 @@
         </div>
         <div class="pub-links">
           <a class="pub-link" href="https://arxiv.org/abs/2606.19774">paper</a>
+          <a class="pub-link" href="https://paint-action-chunking.github.io">project page</a>
+          <a class="pub-link" href="https://github.com/htrbao/paint-action-chunking">code</a>
         </div>
       </div>
 
-      <div class="pub-card">
+      <div class="pub-card has-thumb">
+        <a class="pub-thumb" href="https://clpvla.github.io/"><img src="imgs/papers/clp.webp" alt="CKA-guided layer pruning for fine-tuning VLA models" loading="lazy" decoding="async"></a>
         <div class="pub-title">Finetuning Vision-Language-Action Models Requires Fewer Layers Than You Think</div>
         <div class="pub-authors">
           Gia-Binh Nguyen, <ins>Trong-Bao Ho</ins>, Thien-Loc Ha, Khoa Vo, Philip Lund Møller, Quang T Nguyen, Long Dinh, Tuan Dam, Vu Duong, Tung M Luu, Trung Le, Tran Nguyen Le, Minh Vu, An Thai Le, Ngan Le, Daniel Sonntag, James Zou, Jan Peters, Duy MH Nguyen, Ngo Anh Vien
         </div>
         <div class="pub-links">
           <a class="pub-link" href="https://arxiv.org/abs/2606.20246">paper</a>
+          <a class="pub-link" href="https://clpvla.github.io/">project page</a>
+          <a class="pub-link" href="https://github.com/jibby2803/CLP_VLA">code</a>
         </div>
       </div>
 
-      <div class="pub-card">
+      <div class="pub-card has-thumb">
+        <a class="pub-thumb" href="https://equivla.github.io/"><img src="imgs/papers/equivla.webp" alt="EquiVLA framework: equi-perceptor and equi-actor with an equivariant diffusion transformer" loading="lazy" decoding="async"></a>
         <div class="pub-title">EquiVLA: A General Framework for Rotationally Equivariant Vision-Language-Action Models</div>
         <div class="pub-authors">
           Thien-Loc Ha*, Quang-Tan Nguyen*, <ins>Trong-Bao Ho*</ins>, Long Dinh, Minh Duc Nguyen, Gia-Binh Nguyen, Pham Tri Quang, Minh N Vu, Duy MH Nguyen, An Thai Le, Ngo Anh Vien
         </div>
         <div class="pub-links">
           <a class="pub-link" href="https://arxiv.org/abs/2606.19784">paper</a>
+          <a class="pub-link" href="https://equivla.github.io/">project page</a>
         </div>
       </div>
 
-      <div class="pub-card">
+      <div class="pub-card has-thumb">
+        <a class="pub-thumb" href="https://focavla.github.io/"><img src="imgs/papers/foca.webp" alt="FOCA overview: explicit and implicit future learning" loading="lazy" decoding="async"></a>
         <div class="pub-title">FOCA: Future-Oriented Conditioning for Data-Efficient Vision-Language-Action Adaptation</div>
         <div class="pub-authors">
           Duc Nguyen*, Nghiem Diep*, Binh Nguyen Gia*, <ins>Trong-Bao Ho</ins>, Doanh Le Thien, Quang Nguyen, Thien-Loc Ha, Tran Van Nhiem, Bao Thach, Tran Nhat, Tuan Tran, Artur Habuda, Philip Lund Møller, Tran Nguyen Le, Daniel Sonntag, Mathias Niepert, Khoa Doan, Vu Duong, Hung Ngo, Minh VU, Duy Nguyen, An Thai Le, Vien Ngo
@@ -355,6 +167,8 @@
         </div>
         <div class="pub-links">
           <a class="pub-link" href="https://icml.cc/virtual/2026/poster/66754">paper</a>
+          <a class="pub-link" href="https://focavla.github.io/">project page</a>
+          <a class="pub-link" href="https://github.com/cair-vinuni/FOCA">code</a>
         </div>
       </div>
       </div>
@@ -365,7 +179,8 @@
       <div class="year-label">2024</div>
       <div class="year-items">
 
-      <div class="pub-card">
+      <div class="pub-card has-thumb">
+        <a class="pub-thumb" href="https://github.com/ToTuanAn/AICityChallenge2024_Track2"><img src="imgs/papers/cvpr-full.webp" alt="Multi-perspective traffic video description pipeline" loading="lazy" decoding="async"></a>
         <div class="pub-title">Multi-perspective traffic video description model with fine-grained refinement approach</div>
         <div class="pub-authors">
           Tuan-An To*, Minh-Nam Tran*, <ins>Trong-Bao Ho</ins>*, Thien-Loc Ha*, Quang-Tan Nguyen*, Hoang-Chau Luong, Thanh-Duy Cao, and Minh-Triet Tran
@@ -377,7 +192,8 @@
         </div>
       </div>
 
-      <div class="pub-card">
+      <div class="pub-card has-thumb">
+        <a class="pub-thumb" href="https://github.com/hathienloc131/auto-graph-of-thoughts"><img src="imgs/papers/got.webp" alt="Auto Graph of Thoughts architecture" loading="lazy" decoding="async"></a>
         <div class="pub-title">Auto Graph of Thoughts: A Hands-free and Cost Effective Method for using Graph of Thoughts</div>
         <div class="pub-authors">
           Thien-Loc Ha*, <ins>Trong-Bao Ho</ins>*, Long Nguyen, Dien Dinh
@@ -396,7 +212,8 @@
       <div class="year-label">2023</div>
       <div class="year-items">
 
-      <div class="pub-card">
+      <div class="pub-card has-thumb">
+        <a class="pub-thumb" href="https://github.com/nxquang-al/vi-atiso"><img src="imgs/papers/vi.webp" alt="Vi-ATISO video search system design" loading="lazy" decoding="async"></a>
         <div class="pub-title">Vi-ATISO: An Effective Video Search Engine at AI Challenge HCMC 2023</div>
         <div class="pub-authors">
           Quang-Tan Nguyen*, Xuan-Quang Nguyen*, <ins>Trong-Bao Ho</ins>*, Duc-Thang Truong, Minh-Hoang Le
@@ -412,7 +229,7 @@
   </div>
 
   <!-- ── EDUCATION ── -->
-  <div class="section">
+  <div class="section" id="education">
     <h2 class="section-title">Education</h2>
     <div class="timeline">
       <div class="timeline-item">
@@ -430,7 +247,7 @@
   </div>
 
   <!-- ── WORK EXPERIENCE ── -->
-  <div class="section">
+  <div class="section" id="experience">
     <h2 class="section-title">Work Experience</h2>
     <div class="timeline">
       <div class="timeline-item">
